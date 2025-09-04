@@ -1,0 +1,22 @@
+<div class="cardPrincipal">
+  <h2>Lista de Números</h2>
+
+  <input
+    type="number"
+    [(ngModel)]="novoNumero"
+    placeholder="Digite um número"
+  />
+  <button (click)="adicionarNumero()">Adicionar</button>
+
+  <ul>
+    <li *ngFor="let numero of listaNumeros; let i = index">
+      {{ numero }}
+      <button (click)="removerNumero(i)">Remover</button>
+    </li>
+  </ul>
+
+  <div *ngIf="listaNumeros.length > 0" class="resultado">
+    <p><strong>Soma:</strong> {{ soma }}</p>
+    <p><strong>Média:</strong> {{ media | number: '1.2-2' }}</p>
+  </div>
+</div>

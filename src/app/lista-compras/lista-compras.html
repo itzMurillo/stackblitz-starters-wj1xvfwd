@@ -1,0 +1,20 @@
+<div class="cardPrincipal">
+  <h2>Lista de Compras</h2>
+
+  <input type="text" [(ngModel)]="novoProduto" placeholder="Nome do produto" />
+
+  <input type="number" [(ngModel)]="novoPreco" placeholder="Preço" />
+
+  <button (click)="adicionarProduto()">Adicionar Produto</button>
+
+  <ul>
+    <li *ngFor="let produto of listaProdutos; let i = index">
+      {{ produto }} - R$ {{ listaPrecos[i] | number: '1.2-2' }}
+      <button (click)="removerProduto(i)">Remover</button>
+    </li>
+  </ul>
+
+  <div *ngIf="listaProdutos.length > 0" class="resultado">
+    <p><strong>Valor Total:</strong> R$ {{ valorTotal | number: '1.2-2' }}</p>
+  </div>
+</div>
